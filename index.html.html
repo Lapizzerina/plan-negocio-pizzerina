@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Negocio – Máquina Expendedora de Pizza · La Pizzerina</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #B3262E;
+    --rojo-oscuro: #7A1820;
+    --rojo-claro: #D95459;
+    --crema: #FBF6EE;
+    --negro: #231815;
+    --gris-caldo: #EFE6DA;
+    --gris-medio: #8C7A68;
+    --verde-ok: #2F855A;
+    --amarillo: #C7922B;
+    --naranja: #B66A2B;
+    --blanco: #FFFFFF;
+    --tinta: #2B211C;
+    --dorado: #D0B954;
+    --marfil: #FFFDF8;
+    --linea: #E4D8C7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; background:var(--crema); color:var(--tinta); min-height:100vh; }
+
+  /* COVER */
+  .cover {
+    background:linear-gradient(135deg,#2B211C 0%,#4A241F 100%);
+    padding:36px 48px 32px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    border-bottom:4px solid var(--dorado);
+    position:relative; overflow:hidden;
+  }
+  .cover::before {
+    content:''; position:absolute; top:-80px; right:-80px;
+    width:300px; height:300px;
+    background:radial-gradient(circle,rgba(200,16,46,.22) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .cover-left h1 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(30px,6vw,56px);
+    line-height:1; color:var(--blanco); letter-spacing:2px;
+  }
+  .cover-left h1 span { color:var(--dorado); }
+  .cover-left p { color:var(--gris-medio); font-size:12px; margin-top:8px; font-weight:300; letter-spacing:3px; text-transform:uppercase; }
+  .cover-right { text-align:right; flex-shrink:0; }
+  .logo-badge { background:var(--dorado); color:#2B211C; font-family:'Inter',sans-serif; font-weight:700; font-size:14px; letter-spacing:2px; padding:8px 20px; border-radius:4px; display:inline-block; margin-bottom:6px; }
+  .cover-right small { display:block; color:var(--gris-medio); font-size:10px; letter-spacing:1px; }
+
+  /* DASHBOARD GRID */
+  .dashboard { background:var(--crema); padding:28px 32px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+
+  /* CARDS */
+  .card { background:var(--blanco); border-radius:12px; padding:20px 22px; box-shadow:0 2px 12px rgba(0,0,0,.07); position:relative; overflow:hidden; animation:fadeUp .5s ease both; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+  .card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.1s}
+  .card:nth-child(3){animation-delay:.15s}.card:nth-child(4){animation-delay:.2s}
+  .card:nth-child(5){animation-delay:.25s}.card:nth-child(6){animation-delay:.3s}
+  .card:nth-child(7){animation-delay:.35s}.card:nth-child(8){animation-delay:.4s}
+  .card:nth-child(9){animation-delay:.45s}
+  .card-accent { position:absolute; top:0; left:0; width:5px; height:100%; background:var(--rojo); border-radius:12px 0 0 12px; }
+  .card-accent.verde    { background:var(--verde-ok); }
+  .card-accent.amarillo { background:var(--amarillo); }
+  .card-accent.naranja  { background:var(--naranja); }
+  .card-accent.negro    { background:var(--negro); }
+  .card h3 { font-size:10px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--gris-medio); margin-bottom:14px; }
+  .span-2 { grid-column:span 2; }
+  .span-3 { grid-column:span 3; }
+
+  /* SECTION DIVIDER */
+  .section-divider { grid-column:span 3; display:flex; align-items:center; gap:14px; padding-top:6px; }
+  .section-divider span { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gris-medio); white-space:nowrap; }
+  .section-divider::after { content:''; flex:1; height:1px; background:var(--gris-caldo); }
+
+  /* PILL */
+  .pill { display:inline-block; background:var(--rojo); color:var(--blanco); font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 10px; border-radius:20px; margin-bottom:10px; }
+
+  /* MODELOS */
+  .modelos-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:4px; }
+  .modelo-box { background:var(--gris-caldo); border-radius:10px; padding:16px 14px; position:relative; border:2px solid transparent; transition:border-color .2s; }
+  .modelo-box:hover { border-color:var(--rojo); }
+  .modelo-box.smartchef { background:#fff5f6; border-color:rgba(200,16,46,.2); }
+  .modelo-nombre { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--negro); letter-spacing:1px; line-height:1.1; margin-bottom:4px; }
+  .modelo-nombre span { color:var(--rojo); }
+  .modelo-tag { font-size:10px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--gris-medio); margin-bottom:10px; }
+  .modelo-features { display:flex; flex-direction:column; gap:5px; margin-bottom:10px; }
+  .modelo-feat { display:flex; align-items:flex-start; gap:6px; font-size:11.5px; color:#555; line-height:1.4; }
+  .modelo-feat::before { content:'✓'; color:var(--verde-ok); font-weight:700; font-size:11px; flex-shrink:0; margin-top:1px; }
+  .modelo-feat.plus::before { content:'★'; color:var(--rojo); }
+  .modelo-precio-ref { margin-top:10px; padding-top:10px; border-top:1px dashed #ddd; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
+  .modelo-precio-label { font-size:10px; color:var(--gris-medio); letter-spacing:1px; text-transform:uppercase; }
+  .modelo-precio-val { font-size:13px; font-weight:600; color:#aaa; letter-spacing:.5px; }
+  .precio-nota { font-size:9px; color:var(--gris-medio); margin-top:2px; }
+  .badge-versatil { display:inline-block; background:var(--rojo); color:#fff; font-size:9px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:2px 8px; border-radius:20px; margin-bottom:8px; }
+  .consejo-box { margin-top:14px; background:var(--gris-caldo); border-radius:8px; padding:10px 14px; font-size:11.5px; color:#666; line-height:1.6; }
+
+  /* ESCENARIOS */
+  .escenarios-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .escenario { border-radius:10px; padding:18px; position:relative; overflow:hidden; }
+  .escenario.conservador { background:#F8F8F8; border:2px solid #E0D9D0; }
+  .escenario.realista    { background:#FFF5E0; border:2px solid var(--amarillo); }
+  .escenario.alto        { background:#FFF0F2; border:2px solid var(--rojo); }
+  .escenario-header { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+  .escenario-icon { width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:15px; }
+  .escenario.conservador .escenario-icon { background:#E0D9D0; }
+  .escenario.realista    .escenario-icon { background:rgba(243,156,18,.2); }
+  .escenario.alto        .escenario-icon { background:rgba(200,16,46,.12); }
+  .escenario-title    { font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .escenario-subtitle { font-size:10px; color:var(--gris-medio); }
+  .kpi-big  { font-family:'Cormorant Garamond',serif; font-size:38px; line-height:1; color:var(--negro); }
+  .escenario.realista .kpi-big { color:var(--naranja); }
+  .escenario.alto     .kpi-big { color:var(--rojo); }
+  .kpi-label { font-size:10px; color:var(--gris-medio); font-weight:500; letter-spacing:1px; text-transform:uppercase; }
+  .escenario-rows { display:flex; flex-direction:column; gap:5px; margin-top:10px; border-top:1px solid rgba(0,0,0,.06); padding-top:10px; }
+  .esc-row { display:flex; justify-content:space-between; align-items:center; font-size:12px; }
+  .esc-row .lbl { color:#888; }
+  .esc-row .val { font-weight:600; color:var(--negro); }
+  .esc-row.destacada .val { color:var(--verde-ok); font-size:13px; }
+  .rec-badge { margin-top:10px; display:inline-block; background:var(--negro); color:var(--blanco); font-size:10px; font-weight:600; letter-spacing:1px; text-transform:uppercase; padding:3px 10px; border-radius:20px; }
+  .escenario.realista .rec-badge { background:var(--naranja); }
+  .escenario.alto     .rec-badge { background:var(--rojo); }
+  .escenarios-nota { font-size:11px; color:var(--gris-medio); margin-bottom:14px; }
+
+  /* COSTES TABLE */
+  .costes-table { width:100%; border-collapse:collapse; margin-top:4px; }
+  .costes-table th { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--gris-medio); text-align:left; padding:5px 8px; border-bottom:2px solid var(--gris-caldo); }
+  .costes-table td { padding:8px 8px; font-size:12px; border-bottom:1px solid var(--gris-caldo); }
+  .costes-table tr:last-child td { border-bottom:none; }
+  .costes-table .val-cell { font-weight:600; color:var(--rojo-oscuro); text-align:right; }
+  .margen-visual { margin-top:12px; }
+  .margen-bar-label { display:flex; justify-content:space-between; font-size:10px; color:#888; margin-bottom:3px; }
+  .margen-bar-wrap { height:18px; background:var(--gris-caldo); border-radius:6px; overflow:hidden; display:flex; }
+  .margen-seg { height:100%; display:flex; align-items:center; justify-content:center; font-size:8px; font-weight:700; color:#fff; letter-spacing:1px; text-transform:uppercase; }
+  .margen-seg.coste    { background:var(--rojo-claro); }
+  .margen-seg.gastos   { background:var(--naranja); }
+  .margen-seg.beneficio{ background:var(--verde-ok); }
+
+  /* PRECIOS */
+  .precios-list { display:flex; flex-direction:column; gap:10px; margin-top:4px; }
+  .precio-item  { display:flex; align-items:center; gap:10px; }
+  .precio-bar-wrap { flex:1; height:8px; background:var(--gris-caldo); border-radius:4px; overflow:hidden; }
+  .precio-bar   { height:100%; border-radius:4px; background:var(--rojo); width:0; transition:width 1s ease; }
+  .loaded .precio-bar.b1 { width:74%; }
+  .loaded .precio-bar.b2 { width:86%; }
+  .loaded .precio-bar.b3 { width:100%; }
+  .precio-label { font-size:11px; color:#888; width:68px; }
+  .precio-val   { font-family:'Cormorant Garamond',serif; font-size:19px; color:var(--negro); width:56px; text-align:right; }
+
+  /* VENTAJAS */
+  .ventajas-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
+  .ventaja-item { display:flex; align-items:center; gap:8px; background:var(--gris-caldo); border-radius:8px; padding:9px 10px; }
+  .ventaja-emoji { font-size:17px; }
+  .ventaja-txt   { font-size:11.5px; font-weight:500; color:var(--negro); }
+  .ventaja-imp   { font-size:9px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--verde-ok); }
+
+  /* UBICACIONES */
+  .ubicaciones-wrap { display:flex; flex-wrap:wrap; gap:7px; margin-top:6px; }
+  .ubi-chip { display:flex; align-items:center; gap:5px; background:var(--gris-caldo); border-radius:20px; padding:6px 12px; font-size:11.5px; font-weight:500; color:var(--negro); transition:background .2s,color .2s; cursor:default; }
+  .ubi-chip:hover { background:var(--rojo); color:var(--blanco); }
+
+  /* GASTOS */
+  .gastos-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:6px; }
+  .gasto-item  { display:flex; align-items:center; gap:7px; font-size:11.5px; color:#555; }
+  .gasto-dot   { width:7px; height:7px; border-radius:50%; background:var(--rojo); flex-shrink:0; }
+
+  /* CONCLUSIÓN */
+  .conclusion-card { background:var(--negro); border-radius:12px; padding:24px 28px; display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center; box-shadow:0 4px 24px rgba(0,0,0,.18); }
+  .conclusion-card h3 { font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--blanco); letter-spacing:2px; margin-bottom:8px; }
+  .conclusion-card p { font-size:12.5px; color:var(--gris-medio); line-height:1.7; }
+  .cta-box { background:var(--rojo); border-radius:10px; padding:14px 20px; text-align:center; min-width:170px; }
+  .cta-box .cta-label   { font-size:9px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,.7); margin-bottom:3px; }
+  .cta-box .cta-contact { font-family:'Cormorant Garamond',serif; font-size:21px; color:var(--blanco); letter-spacing:1px; }
+  .cta-box .cta-web     { font-size:10.5px; color:rgba(255,255,255,.8); margin-top:3px; }
+
+  /* FOOTER */
+  .footer { background:var(--negro); padding:14px 32px; display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid rgba(255,255,255,.08); }
+  .footer p          { font-size:10px; color:rgba(255,255,255,.3); letter-spacing:1px; }
+  .footer .disclaimer{ font-size:9.5px; color:rgba(255,255,255,.2); max-width:440px; text-align:right; line-height:1.5; }
+
+  /* ── RESPONSIVE TABLET ≤900px ── */
+  @media (max-width:900px) {
+    .cover { padding:24px 24px 20px; }
+    .dashboard { grid-template-columns:1fr 1fr; padding:20px 16px; gap:12px; }
+    .span-3 { grid-column:span 2; }
+    .section-divider { grid-column:span 2; }
+    .modelos-grid { grid-template-columns:1fr; gap:10px; }
+    .escenarios-grid { grid-template-columns:1fr; gap:10px; }
+    .conclusion-card { grid-template-columns:1fr; }
+    .cta-box { min-width:unset; }
+    .footer { flex-direction:column; text-align:center; }
+    .footer .disclaimer { text-align:center; max-width:100%; }
+  }
+
+  /* ── RESPONSIVE MÓVIL ≤600px ── */
+  @media (max-width:600px) {
+    .cover { flex-direction:column; align-items:flex-start; padding:20px 18px 18px; gap:14px; }
+    .cover-right { text-align:left; }
+    .dashboard { grid-template-columns:1fr; padding:14px 12px; gap:12px; }
+    .span-2, .span-3 { grid-column:span 1; }
+    .section-divider { grid-column:span 1; }
+    .modelos-grid    { grid-template-columns:1fr; }
+    .escenarios-grid { grid-template-columns:1fr; }
+    .ventajas-grid   { grid-template-columns:1fr; }
+    .gastos-grid     { grid-template-columns:1fr; }
+    .conclusion-card { grid-template-columns:1fr; padding:18px 16px; }
+    .cta-box { min-width:unset; }
+    .footer { flex-direction:column; padding:12px 14px; text-align:center; gap:8px; }
+    .footer .disclaimer { text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-left">
+    <h1>PLAN DE NEGOCIO<br><span>MÁQUINA DE PIZZA</span><br>VENDING 24H</h1>
+    <p>Estudio de viabilidad · Operador Vending</p>
+  </div>
+  <div class="cover-right">
+    <div class="logo-badge">LA PIZZERINA</div>
+    <small>www.lapizzerina.com</small>
+    <small style="margin-top:3px">ventas@lapizzerina.com</small>
+  </div>
+</div>
+
+<div class="simulator-wrap">
+  <div class="simulator-header">
+    <div class="sim-eyebrow">🧮 Simulador Interactivo</div>
+    <h2>CALCULA TU <span>RENTABILIDAD</span></h2>
+    <p>Introduce tus datos y descubre cuánto puedes ganar con tu máquina expendedora</p>
+  </div>
+
+  <div class="sim-grid">
+
+    <!-- INPUTS -->
+    <div class="sim-inputs">
+      <h3>📝 Tus datos de negocio</h3>
+
+      <!-- Unidades/día -->
+      <div class="sim-field">
+        <label>
+          <span>Unidades vendidas al día</span>
+          <div><span class="val-display" id="disp-unidades">15</span><span class="val-unit">uds/día</span></div>
+        </label>
+        <input type="range" id="sl-unidades" min="1" max="60" value="15" oninput="simCalc()">
+        <div class="range-labels"><span>1</span><span>15</span><span>30</span><span>45</span><span>60</span></div>
+      </div>
+
+      <!-- Precio venta -->
+      <div class="sim-field">
+        <label>
+          <span>Precio medio de venta</span>
+          <div><span class="val-display" id="disp-pvp">9.90</span><span class="val-unit">€ / unidad</span></div>
+        </label>
+        <input type="range" id="sl-pvp" min="5" max="18" step="0.10" value="9.90" oninput="simCalc()">
+        <div class="range-labels"><span>5€</span><span>8€</span><span>11€</span><span>14€</span><span>18€</span></div>
+      </div>
+
+      <div class="sim-divider"></div>
+
+      <!-- Coste producto -->
+      <div class="sim-field">
+        <label>
+          <span>Coste por unidad (producto + consumibles)</span>
+          <div><span class="val-display" id="disp-coste">4.20</span><span class="val-unit">€ / unidad</span></div>
+        </label>
+        <input type="range" id="sl-coste" min="1" max="12" step="0.10" value="4.20" oninput="simCalc()">
+        <div class="range-labels"><span>1€</span><span>4€</span><span>7€</span><span>10€</span><span>12€</span></div>
+      </div>
+
+      <div class="sim-divider"></div>
+
+      <!-- Gastos empresa -->
+      <div class="sim-field">
+        <label>
+          <span>Gastos empresa mensuales</span>
+          <div><span class="val-display" id="disp-gastos">650</span><span class="val-unit">€ / mes</span></div>
+        </label>
+        <input type="range" id="sl-gastos" min="100" max="3000" step="50" value="650" oninput="simCalc()">
+        <div class="range-labels"><span>100€</span><span>850€</span><span>1.600€</span><span>3.000€</span></div>
+      </div>
+
+      <div class="sim-divider"></div>
+
+      <!-- Precio máquina -->
+      <div class="sim-field">
+        <label>
+          <span>Inversión inicial (precio máquina)</span>
+          <div><span class="val-display" id="disp-inversion">28900</span><span class="val-unit">€</span></div>
+        </label>
+        <div class="num-input-wrap">
+          <input type="number" id="inp-inversion" min="10000" max="60000" step="100" value="28900" oninput="simCalc()">
+          <span class="input-unit">euros</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RESULTS -->
+    <div class="sim-results">
+      <div class="sim-results-title">
+        <span>Resultados en tiempo real</span>
+        <small>Se actualizan al mover los controles</small>
+      </div>
+
+      <!-- Beneficio neto -->
+      <div class="sim-kpi-main" id="kpi-main">
+        <div class="kpi-label-top">Beneficio neto estimado / mes</div>
+        <div class="kpi-value" id="res-beneficio">—</div>
+        <div class="kpi-sub" id="res-beneficio-dia">— €/día estimados</div>
+        <div class="roi-pill" id="res-roi">Recuperación: —</div>
+      </div>
+
+      <!-- Aviso negativo -->
+      <div class="negative-warn" id="warn-negativo">
+        ⚠️ Con estos datos el negocio genera pérdidas. Ajusta el precio de venta, el volumen o reduce los gastos.
+      </div>
+
+      <!-- KPIs secundarios -->
+      <div class="sim-kpi-grid">
+        <div class="sim-kpi-box">
+          <div class="box-label">Facturación mes</div>
+          <div class="box-value" id="res-facturacion">—</div>
+        </div>
+        <div class="sim-kpi-box rojo">
+          <div class="box-label">Coste producto mes</div>
+          <div class="box-value" id="res-coste-mes">—</div>
+        </div>
+        <div class="sim-kpi-box verde">
+          <div class="box-label">Margen bruto mes</div>
+          <div class="box-value" id="res-margen">—</div>
+        </div>
+        <div class="sim-kpi-box amarillo">
+          <div class="box-label">Margen bruto %</div>
+          <div class="box-value" id="res-margen-pct">—</div>
+        </div>
+      </div>
+
+      <!-- Barra distribución -->
+      <div class="sim-margin-bar">
+        <div class="box-label">Distribución del ingreso por unidad</div>
+        <div class="sim-mbar-wrap">
+          <div class="sim-mbar-seg coste"     id="bar-coste"    style="width:0%"></div>
+          <div class="sim-mbar-seg gastos"    id="bar-gastos"   style="width:0%"></div>
+          <div class="sim-mbar-seg beneficio" id="bar-beneficio"style="width:0%"></div>
+        </div>
+        <div class="sim-mbar-legend">
+          <div class="sim-mbar-legend-item"><div class="sim-mbar-dot" style="background:var(--rojo-claro)"></div>Coste producto</div>
+          <div class="sim-mbar-legend-item"><div class="sim-mbar-dot" style="background:var(--naranja)"></div>Gastos op.</div>
+          <div class="sim-mbar-legend-item"><div class="sim-mbar-dot" style="background:var(--verde-ok)"></div>Beneficio</div>
+        </div>
+      </div>
+
+      <!-- Semáforo -->
+      <div class="sim-semaforo">
+        <div class="semaforo-dot" id="sem-dot"></div>
+        <div class="semaforo-text" id="sem-text">Introduce tus datos para ver el diagnóstico del negocio.</div>
+        <div class="semaforo-icon" id="sem-icon">📊</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+
+  <!-- RENTABILIDAD -->
+  <div class="section-divider"><span>Cuadro de Rentabilidad por Escenario</span></div>
+
+  <div class="card span-3">
+    <div class="card-accent amarillo"></div>
+    <h3>Proyección estimada — 3 escenarios de ejemplo</h3>
+    <div class="escenarios-nota">Datos orientativos basados en un PVP medio de 9,90 €/unidad. Los resultados reales dependen de la ubicación, operativa y tipo de producto.</div>
+    <div class="escenarios-grid">
+
+      <div class="escenario conservador">
+        <div class="escenario-header">
+          <div class="escenario-icon">🌱</div>
+          <div>
+            <div class="escenario-title">Conservador</div>
+            <div class="escenario-subtitle">Baja afluencia / inicio</div>
+          </div>
+        </div>
+        <div class="kpi-big">10</div>
+        <div class="kpi-label">Unidades / día</div>
+        <div class="escenario-rows">
+          <div class="esc-row"><span class="lbl">Facturación mes</span><span class="val">2.550 €</span></div>
+          <div class="esc-row"><span class="lbl">Coste producto</span><span class="val">1.398 €</span></div>
+          <div class="esc-row"><span class="lbl">Margen bruto</span><span class="val">1.152 €</span></div>
+          <div class="esc-row"><span class="lbl">Gastos empresa</span><span class="val">450 €</span></div>
+          <div class="esc-row destacada"><span class="lbl">Beneficio neto</span><span class="val">~700 €/mes</span></div>
+        </div>
+        <div class="rec-badge">Recuperación: 36–48 meses</div>
+      </div>
+
+      <div class="escenario realista">
+        <div class="escenario-header">
+          <div class="escenario-icon">🚀</div>
+          <div>
+            <div class="escenario-title">Realista</div>
+            <div class="escenario-subtitle">Buena ubicación</div>
+          </div>
+        </div>
+        <div class="kpi-big">20</div>
+        <div class="kpi-label">Unidades / día</div>
+        <div class="escenario-rows">
+          <div class="esc-row"><span class="lbl">Facturación mes</span><span class="val">5.940 €</span></div>
+          <div class="esc-row"><span class="lbl">Coste producto</span><span class="val">2.580 €</span></div>
+          <div class="esc-row"><span class="lbl">Margen bruto</span><span class="val">3.360 €</span></div>
+          <div class="esc-row"><span class="lbl">Gastos empresa</span><span class="val">850 €</span></div>
+          <div class="esc-row destacada"><span class="lbl">Beneficio neto</span><span class="val">~2.500 €/mes</span></div>
+        </div>
+        <div class="rec-badge">Recuperación: 12–18 meses</div>
+      </div>
+
+      <div class="escenario alto">
+        <div class="escenario-header">
+          <div class="escenario-icon">🔥</div>
+          <div>
+            <div class="escenario-title">Alto Rendimiento</div>
+            <div class="escenario-subtitle">Ubicación premium</div>
+          </div>
+        </div>
+        <div class="kpi-big">35</div>
+        <div class="kpi-label">Unidades / día</div>
+        <div class="escenario-rows">
+          <div class="esc-row"><span class="lbl">Facturación mes</span><span class="val">12.075 €</span></div>
+          <div class="esc-row"><span class="lbl">Coste producto</span><span class="val">4.263 €</span></div>
+          <div class="esc-row"><span class="lbl">Margen bruto</span><span class="val">7.812 €</span></div>
+          <div class="esc-row"><span class="lbl">Gastos empresa</span><span class="val">1.500 €</span></div>
+          <div class="esc-row destacada"><span class="lbl">Beneficio neto</span><span class="val">~5.500–6.000 €/mes</span></div>
+        </div>
+        <div class="rec-badge">Recuperación: 6–10 meses</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DETALLE -->
+  <div class="section-divider"><span>Costes · Precios · Ventajas</span></div>
+
+  <div class="card">
+    <div class="card-accent rojo"></div>
+    <h3>Coste por Unidad Vendida</h3>
+    <table class="costes-table">
+      <tr><th>Concepto</th><th style="text-align:right">Coste</th></tr>
+      <tr><td>Materia prima (pizza)</td><td class="val-cell">2,70 – 3,66 €</td></tr>
+      <tr><td>Consumibles (caja, etc.)</td><td class="val-cell">1,00 €</td></tr>
+      <tr style="font-weight:700; background:var(--gris-caldo)"><td>Coste total unitario</td><td class="val-cell" style="font-size:14px">3,70 – 4,66 €</td></tr>
+    </table>
+    <div class="margen-visual">
+      <div class="margen-bar-label"><span>Escenario Realista · PVP 9,90 €</span><span>Margen ~53%</span></div>
+      <div class="margen-bar-wrap">
+        <div class="margen-seg coste"    style="width:47%">Coste</div>
+        <div class="margen-seg gastos"   style="width:9%">Op.</div>
+        <div class="margen-seg beneficio"style="width:44%">Bfº</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent naranja"></div>
+    <h3>Precios de Venta de Referencia</h3>
+    <div class="precios-list">
+      <div class="precio-item">
+        <div class="precio-label">Económico</div>
+        <div class="precio-bar-wrap"><div class="precio-bar b1"></div></div>
+        <div class="precio-val">8,50€</div>
+      </div>
+      <div class="precio-item">
+        <div class="precio-label">Estándar</div>
+        <div class="precio-bar-wrap"><div class="precio-bar b2"></div></div>
+        <div class="precio-val">9,90€</div>
+      </div>
+      <div class="precio-item">
+        <div class="precio-label">Premium</div>
+        <div class="precio-bar-wrap"><div class="precio-bar b3"></div></div>
+        <div class="precio-val">11,50€</div>
+      </div>
+    </div>
+    <div style="margin-top:16px; background:var(--gris-caldo); border-radius:8px; padding:10px 12px;">
+      <div style="font-size:10px; color:#888; margin-bottom:4px; font-weight:600; letter-spacing:1px; text-transform:uppercase;">Margen bruto estimado</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:36px; color:var(--rojo); line-height:1;">45%–65%</div>
+      <div style="font-size:10px; color:#aaa;">Según precio de venta y coste de producto</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent verde"></div>
+    <h3>Ventajas del Negocio</h3>
+    <div class="ventajas-grid">
+      <div class="ventaja-item"><div class="ventaja-emoji">👷</div><div><div class="ventaja-txt">Bajo coste laboral</div><div class="ventaja-imp">Muy alto</div></div></div>
+      <div class="ventaja-item"><div class="ventaja-emoji">🤖</div><div><div class="ventaja-txt">Gestión automatizada</div><div class="ventaja-imp">Muy alto</div></div></div>
+      <div class="ventaja-item"><div class="ventaja-emoji">📈</div><div><div class="ventaja-txt">Alta rentabilidad</div><div class="ventaja-imp">Muy alto</div></div></div>
+      <div class="ventaja-item"><div class="ventaja-emoji">🔗</div><div><div class="ventaja-txt">Modelo escalable</div><div class="ventaja-imp">Muy alto</div></div></div>
+      <div class="ventaja-item"><div class="ventaja-emoji">🌙</div><div><div class="ventaja-txt">Operación 24h</div><div class="ventaja-imp">Muy alto</div></div></div>
+      <div class="ventaja-item"><div class="ventaja-emoji">📦</div><div><div class="ventaja-txt">Poco espacio</div><div class="ventaja-imp">Alto</div></div></div>
+    </div>
+  </div>
+
+  <div class="card span-2">
+    <div class="card-accent rojo"></div>
+    <h3>Ubicaciones Estratégicas Recomendadas</h3>
+    <div class="ubicaciones-wrap">
+      <div class="ubi-chip">⛽ Gasolineras</div>
+      <div class="ubi-chip">🏭 Polígonos Industriales</div>
+      <div class="ubi-chip">🏥 Hospitales</div>
+      <div class="ubi-chip">🎓 Universidades</div>
+      <div class="ubi-chip">🏕️ Campings</div>
+      <div class="ubi-chip">🌊 Zonas Turísticas</div>
+      <div class="ubi-chip">🎉 Ocio Nocturno</div>
+      <div class="ubi-chip">🛣️ Áreas de Servicio</div>
+    </div>
+    <div style="margin-top:14px; padding:10px 12px; background:var(--gris-caldo); border-radius:8px; font-size:11.5px; color:#666; line-height:1.6;">
+      💡 <strong>Clave del éxito:</strong> La ubicación es el factor nº 1 de rentabilidad. Una máquina en gasolinera de carretera o campus universitario puede alcanzar el escenario de alto rendimiento desde el primer trimestre.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent amarillo"></div>
+    <h3>¿Qué debes considerar para tu cálculo de gastos de empresa?</h3>
+    <div class="gastos-grid">
+      <div class="gasto-item"><div class="gasto-dot"></div>Autónomo / estructura empresa</div>
+      <div class="gasto-item"><div class="gasto-dot"></div>Suministros agua, teléfono, internet</div>
+      <div class="gasto-item"><div class="gasto-dot"></div>Alquiler / coste del local</div>
+      <div class="gasto-item"><div class="gasto-dot"></div>Electricidad</div>
+      <div class="gasto-item"><div class="gasto-dot"></div>Seguros</div>
+    </div>
+  </div>
+
+  <!-- CONCLUSIÓN -->
+  <div class="card span-3" style="padding:0; overflow:hidden; background:transparent; box-shadow:none;">
+    <div class="conclusion-card">
+      <div>
+        <h3>¿POR QUÉ APOSTAR POR EL VENDING DE PIZZA?</h3>
+        <p>El modelo combina automatización total, alta rentabilidad y escalabilidad sin precedentes en el sector de la restauración rápida. Con la ubicación correcta, una sola máquina genera beneficios recurrentes desde los primeros meses. Especialmente indicado para operadores de vending, inversores, estaciones de servicio y emprendedores que buscan ingresos automatizados.</p>
+      </div>
+      <div>
+        <div class="cta-box">
+          <div class="cta-label">Contáctanos</div>
+          <div class="cta-contact">93 694 20 14</div>
+          <div class="cta-web">ventas@lapizzerina.com</div>
+          <div class="cta-web" style="margin-top:2px">www.lapizzerina.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     SIMULADOR PERSONALIZADO
+══════════════════════════════════════════ -->
+<style>
+  /* SIMULATOR WRAPPER */
+  .simulator-wrap {
+    background: var(--negro);
+    padding: 40px 32px;
+    border-top: 4px solid var(--rojo);
+  }
+
+  .simulator-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .simulator-header .sim-eyebrow {
+    display: inline-block;
+    background: var(--rojo);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .simulator-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    color: #fff;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .simulator-header h2 span { color: var(--rojo); }
+
+  .simulator-header p {
+    color: var(--gris-medio);
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  /* SIMULATOR GRID */
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* INPUT PANEL */
+  .sim-inputs {
+    background: #241810;
+    border-radius: 14px;
+    padding: 26px 24px;
+    border: 1px solid rgba(255,255,255,.07);
+  }
+
+  .sim-inputs h3 {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gris-medio);
+    margin-bottom: 20px;
+  }
+
+  .sim-field {
+    margin-bottom: 18px;
+  }
+
+  .sim-field label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+
+  .sim-field label span {
+    font-size: 12px;
+    font-weight: 500;
+    color: #ccc;
+  }
+
+  .sim-field label .val-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--rojo);
+    line-height: 1;
+  }
+
+  .sim-field label .val-unit {
+    font-size: 11px;
+    color: var(--gris-medio);
+    margin-left: 2px;
+  }
+
+  /* RANGE SLIDER */
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,.1);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+    transition: background .2s;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--rojo);
+    cursor: pointer;
+    box-shadow: 0 0 0 3px rgba(200,16,46,.25);
+    transition: box-shadow .2s, transform .15s;
+  }
+
+  input[type=range]::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 0 6px rgba(200,16,46,.3);
+    transform: scale(1.15);
+  }
+
+  .sim-field .range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: rgba(255,255,255,.25);
+    margin-top: 3px;
+  }
+
+  /* NUMBER INPUT */
+  .num-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,.06);
+    border-radius: 8px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,.08);
+    transition: border-color .2s;
+  }
+
+  .num-input-wrap:focus-within { border-color: var(--rojo); }
+
+  .num-input-wrap input[type=number] {
+    background: none;
+    border: none;
+    outline: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--rojo);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .num-input-wrap .input-unit {
+    font-size: 12px;
+    color: var(--gris-medio);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .sim-divider {
+    height: 1px;
+    background: rgba(255,255,255,.07);
+    margin: 18px 0;
+  }
+
+  /* RESULTS PANEL */
+  .sim-results {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* KPI BIG CARD */
+  .sim-kpi-main {
+    background: var(--rojo);
+    border-radius: 14px;
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sim-kpi-main::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 140px; height: 140px;
+    background: rgba(255,255,255,.08);
+    border-radius: 50%;
+  }
+
+  .sim-kpi-main .kpi-label-top {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.7);
+    margin-bottom: 4px;
+  }
+
+  .sim-kpi-main .kpi-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 58px);
+    color: #fff;
+    line-height: 1;
+    transition: all .3s ease;
+  }
+
+  .sim-kpi-main .kpi-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,.75);
+    margin-top: 4px;
+  }
+
+  .sim-kpi-main .roi-pill {
+    display: inline-block;
+    margin-top: 10px;
+    background: rgba(255,255,255,.2);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* KPI SECONDARY GRID */
+  .sim-kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .sim-kpi-box {
+    background: #241810;
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,.06);
+  }
+
+  .sim-kpi-box .box-label {
+    font-size: 10px;
+    color: var(--gris-medio);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .sim-kpi-box .box-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: #fff;
+    line-height: 1;
+    transition: all .3s ease;
+  }
+
+  .sim-kpi-box.verde .box-value  { color: var(--verde-ok); }
+  .sim-kpi-box.rojo  .box-value  { color: var(--rojo-claro); }
+  .sim-kpi-box.amarillo .box-value { color: var(--amarillo); }
+
+  /* MARGIN BAR SIMULATOR */
+  .sim-margin-bar {
+    background: #241810;
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,.06);
+  }
+
+  .sim-margin-bar .box-label {
+    font-size: 10px;
+    color: var(--gris-medio);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .sim-mbar-wrap {
+    height: 16px;
+    background: rgba(255,255,255,.06);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    transition: all .4s ease;
+  }
+
+  .sim-mbar-seg {
+    height: 100%;
+    transition: width .4s ease;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px; font-weight: 700; color: rgba(255,255,255,.8);
+    letter-spacing: 1px; text-transform: uppercase;
+    overflow: hidden;
+  }
+
+  .sim-mbar-seg.coste    { background: var(--rojo-claro); }
+  .sim-mbar-seg.gastos   { background: var(--naranja); }
+  .sim-mbar-seg.beneficio{ background: var(--verde-ok); }
+
+  .sim-mbar-legend {
+    display: flex; gap: 14px; margin-top: 8px;
+  }
+
+  .sim-mbar-legend-item {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 10px; color: rgba(255,255,255,.5);
+  }
+
+  .sim-mbar-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+
+  /* SEMÁFORO */
+  .sim-semaforo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #241810;
+    border-radius: 10px;
+    padding: 12px 16px;
+    border: 1px solid rgba(255,255,255,.06);
+    font-size: 12px;
+    color: rgba(255,255,255,.7);
+  }
+
+  .semaforo-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: background .4s;
+  }
+
+  .semaforo-text { flex: 1; line-height: 1.4; }
+  .semaforo-icon { font-size: 18px; }
+
+  /* NEGATIVE */
+  .sim-kpi-main.negativo { background: #4a1010; }
+  .negative-warn {
+    background: #4a1010;
+    border: 1px solid #8b1a1a;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 11.5px;
+    color: #ff9999;
+    display: none;
+  }
+
+
+  /* NUEVA LÍNEA VISUAL SIMULADOR: fondo claro, lectura comercial y contraste alto */
+  .simulator-wrap {
+    background: linear-gradient(180deg, #FBF6EE 0%, #FFFFFF 100%);
+    border-top: 4px solid var(--dorado);
+    color: var(--tinta);
+  }
+  .simulator-header .sim-eyebrow {
+    background: rgba(208,185,84,.18);
+    color: var(--rojo-oscuro);
+    border: 1px solid rgba(208,185,84,.55);
+  }
+  .simulator-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--tinta);
+    letter-spacing: .5px;
+    font-weight: 700;
+  }
+  .simulator-header h2 span { color: var(--rojo-oscuro); }
+  .simulator-header p { color: #6F6257; }
+  .sim-inputs,
+  .sim-kpi-box,
+  .sim-margin-bar,
+  .sim-semaforo {
+    background: var(--marfil);
+    border: 1px solid var(--linea);
+    box-shadow: 0 10px 28px rgba(43,33,28,.08);
+  }
+  .sim-inputs h3,
+  .sim-kpi-box .box-label,
+  .sim-margin-bar .box-label {
+    color: #7B6B5C;
+  }
+  .sim-field label span { color: var(--tinta); }
+  .sim-field label .val-display,
+  .num-input-wrap input[type=number] {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: var(--rojo-oscuro);
+  }
+  .sim-field label .val-unit,
+  .num-input-wrap .input-unit { color: #7B6B5C; }
+  input[type=range] { background: #E7DCCA; }
+  input[type=range]::-webkit-slider-thumb {
+    background: var(--rojo-oscuro);
+    box-shadow: 0 0 0 4px rgba(208,185,84,.28);
+  }
+  input[type=range]::-webkit-slider-thumb:hover { box-shadow: 0 0 0 7px rgba(208,185,84,.35); }
+  .sim-field .range-labels { color: #9B8A78; }
+  .num-input-wrap {
+    background: #FFFFFF;
+    border: 1px solid var(--linea);
+  }
+  .num-input-wrap:focus-within { border-color: var(--dorado); box-shadow: 0 0 0 3px rgba(208,185,84,.18); }
+  .sim-divider { background: var(--linea); }
+  .sim-kpi-main {
+    background: linear-gradient(135deg, var(--rojo-oscuro), #B3262E);
+    box-shadow: 0 12px 30px rgba(122,24,32,.20);
+  }
+  .sim-kpi-main .kpi-value,
+  .sim-kpi-box .box-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+  }
+  .sim-kpi-box .box-value { color: var(--tinta); }
+  .sim-kpi-box.verde .box-value  { color: var(--verde-ok); }
+  .sim-kpi-box.rojo  .box-value  { color: var(--rojo-oscuro); }
+  .sim-kpi-box.amarillo .box-value { color: var(--amarillo); }
+  .sim-mbar-wrap { background: #E7DCCA; }
+  .sim-mbar-legend-item { color: #6F6257; }
+  .sim-semaforo { color: var(--tinta); }
+  .sim-kpi-main.negativo { background: linear-gradient(135deg,#6E1E1E,#A33A3A); }
+  .negative-warn {
+    background: #FFF3F0;
+    border: 1px solid #E2A39B;
+    color: #8A1F1F;
+  }
+
+
+  /* ESTRUCTURA EN DOS BLOQUES PARA VER CONTROLES Y RESULTADOS A LA VEZ */
+  .sim-grid {
+    grid-template-columns: minmax(360px, 430px) minmax(460px, 1fr);
+    align-items: start;
+    max-width: 1180px;
+    gap: 24px;
+  }
+  .sim-inputs,
+  .sim-results {
+    min-height: 100%;
+  }
+  .sim-inputs {
+    position: sticky;
+    top: 18px;
+    padding: 22px 22px;
+  }
+  .sim-results {
+    position: sticky;
+    top: 18px;
+  }
+  .sim-results-title {
+    background: var(--marfil);
+    border: 1px solid var(--linea);
+    border-radius: 14px;
+    padding: 14px 18px;
+    box-shadow: 0 10px 28px rgba(43,33,28,.08);
+  }
+  .sim-results-title span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--tinta);
+    line-height: 1.05;
+  }
+  .sim-results-title small {
+    display: block;
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: #7B6B5C;
+  }
+  .sim-field { margin-bottom: 14px; }
+  .sim-divider { margin: 14px 0; }
+  .sim-kpi-main { padding: 24px 26px; }
+  .sim-kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .sim-kpi-box { padding: 16px 18px; }
+
+
+
+
+  /* AJUSTE DEFINITIVO: SIMULADOR EN DOS BLOQUES PARALELOS */
+  .simulator-wrap {
+    padding: 34px 32px 44px !important;
+  }
+
+  .simulator-header {
+    max-width: 1180px;
+    margin: 0 auto 22px !important;
+    text-align: left !important;
+  }
+
+  .simulator-header h2 {
+    font-size: clamp(30px, 4vw, 44px) !important;
+  }
+
+  .sim-grid {
+    display: grid !important;
+    grid-template-columns: minmax(360px, 0.92fr) minmax(500px, 1.08fr) !important;
+    gap: 22px !important;
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+    align-items: stretch !important;
+  }
+
+  .sim-inputs,
+  .sim-results {
+    position: static !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    border-radius: 18px !important;
+  }
+
+  .sim-inputs {
+    padding: 22px 22px 18px !important;
+  }
+
+  .sim-results {
+    display: grid !important;
+    grid-template-rows: auto auto auto auto 1fr !important;
+    align-content: start !important;
+    gap: 12px !important;
+  }
+
+  .sim-results-title,
+  .sim-kpi-main,
+  .sim-kpi-grid,
+  .sim-margin-bar,
+  .sim-semaforo,
+  .negative-warn {
+    width: 100% !important;
+  }
+
+  .sim-kpi-main {
+    min-height: 145px !important;
+  }
+
+  .sim-kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .sim-field {
+    margin-bottom: 12px !important;
+  }
+
+  .sim-divider {
+    margin: 12px 0 !important;
+  }
+
+  @media (min-width: 901px) {
+    .sim-inputs {
+      grid-column: 1 !important;
+    }
+    .sim-results {
+      grid-column: 2 !important;
+    }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .sim-grid { grid-template-columns: 1fr; max-width: 720px; }
+    .sim-inputs, .sim-results { position: static; }
+    .simulator-wrap { padding: 28px 16px; }
+  }
+
+  @media (max-width: 600px) {
+    .sim-kpi-grid { grid-template-columns: 1fr 1fr; }
+    .simulator-wrap { padding: 22px 12px; }
+  }
+</style>
+<script>
+  function fmt(n) {
+    return n.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:0}) + ' €';
+  }
+  function fmtDec(n) {
+    return n.toLocaleString('es-ES', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+
+  function simCalc() {
+    const unidades  = parseFloat(document.getElementById('sl-unidades').value);
+    const pvp       = parseFloat(document.getElementById('sl-pvp').value);
+    const costeUnit = parseFloat(document.getElementById('sl-coste').value);
+    const gastosMes = parseFloat(document.getElementById('sl-gastos').value);
+    const inversion = parseFloat(document.getElementById('inp-inversion').value) || 28900;
+
+    // Update displays
+    document.getElementById('disp-unidades').textContent  = unidades;
+    document.getElementById('disp-pvp').textContent       = fmtDec(pvp);
+    document.getElementById('disp-coste').textContent     = fmtDec(costeUnit);
+    document.getElementById('disp-gastos').textContent    = gastosMes.toLocaleString('es-ES');
+    document.getElementById('disp-inversion').textContent = inversion.toLocaleString('es-ES');
+
+    // Calculations
+    const diasMes       = 30;
+    const facturacionMes= unidades * pvp * diasMes;
+    const costeProdMes  = unidades * costeUnit * diasMes;
+    const margenBruto   = facturacionMes - costeProdMes;
+    const beneficioNeto = margenBruto - gastosMes;
+    const margenPct     = facturacionMes > 0 ? (margenBruto / facturacionMes) * 100 : 0;
+    const beneficioDia  = beneficioNeto / diasMes;
+
+    // ROI
+    let roiText = '—';
+    if (beneficioNeto > 0) {
+      const meses = inversion / beneficioNeto;
+      if (meses < 6)        roiText = 'Recuperación < 6 meses 🔥';
+      else if (meses < 12)  roiText = `Recuperación ~${Math.round(meses)} meses`;
+      else if (meses < 24)  roiText = `Recuperación ~${Math.round(meses/6)*6}–${Math.round(meses/6)*6+6} meses`;
+      else                  roiText = `Recuperación ~${(meses/12).toFixed(1)} años`;
+    } else {
+      roiText = 'Sin recuperación con datos actuales';
+    }
+
+    // Update UI
+    document.getElementById('res-facturacion').textContent = fmt(Math.round(facturacionMes));
+    document.getElementById('res-coste-mes').textContent   = fmt(Math.round(costeProdMes));
+    document.getElementById('res-margen').textContent      = fmt(Math.round(margenBruto));
+    document.getElementById('res-margen-pct').textContent  = margenPct.toFixed(1) + '%';
+    document.getElementById('res-beneficio').textContent   = fmt(Math.round(beneficioNeto));
+    document.getElementById('res-beneficio-dia').textContent = fmtDec(beneficioDia) + ' €/día estimados';
+    document.getElementById('res-roi').textContent         = roiText;
+
+    // Margin bar
+    const gastosXunit = facturacionMes > 0 ? (gastosMes / (unidades * diasMes)) : 0;
+    const totalUnit   = pvp;
+    const pctCoste    = Math.min(100, (costeUnit / totalUnit) * 100);
+    const pctGastos   = Math.min(100 - pctCoste, (gastosXunit / totalUnit) * 100);
+    const pctBenef    = Math.max(0, 100 - pctCoste - pctGastos);
+
+    document.getElementById('bar-coste').style.width     = pctCoste.toFixed(1) + '%';
+    document.getElementById('bar-gastos').style.width    = pctGastos.toFixed(1) + '%';
+    document.getElementById('bar-beneficio').style.width = pctBenef.toFixed(1) + '%';
+
+    // Main card color + warning
+    const mainCard = document.getElementById('kpi-main');
+    const warn     = document.getElementById('warn-negativo');
+    if (beneficioNeto < 0) {
+      mainCard.classList.add('negativo');
+      warn.style.display = 'block';
+    } else {
+      mainCard.classList.remove('negativo');
+      warn.style.display = 'none';
+    }
+
+    // Semáforo
+    const dot  = document.getElementById('sem-dot');
+    const txt  = document.getElementById('sem-text');
+    const icon = document.getElementById('sem-icon');
+
+    if (beneficioNeto < 0) {
+      dot.style.background  = '#ff4444';
+      icon.textContent      = '🔴';
+      txt.textContent       = 'El negocio no es rentable con estos parámetros. Sube el precio de venta o el volumen de ventas.';
+    } else if (beneficioNeto < 500) {
+      dot.style.background  = var_amarillo();
+      icon.textContent      = '🟡';
+      txt.textContent       = 'Rentabilidad baja. Busca una ubicación con más tráfico o optimiza tus costes.';
+    } else if (beneficioNeto < 2000) {
+      dot.style.background  = '#88cc44';
+      icon.textContent      = '🟢';
+      txt.textContent       = 'Negocio viable y con beneficio estable. Considera añadir una segunda máquina para escalar.';
+    } else if (beneficioNeto < 4000) {
+      dot.style.background  = '#2ecc71';
+      icon.textContent      = '💚';
+      txt.textContent       = 'Excelente rentabilidad. Estás en el escenario realista-alto. ¡Momento de expandir!';
+    } else {
+      dot.style.background  = '#00ff88';
+      icon.textContent      = '🚀';
+      txt.textContent       = 'Rentabilidad excepcional. Ubicación premium o gran volumen. Escala con más máquinas.';
+    }
+  }
+
+  function var_amarillo() { return '#F39C12'; }
+
+  // Init
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('dashboard').classList.add('loaded');
+      simCalc();
+    }, 300);
+  });
+</script>
+
+<div class="footer">
+  <p>© La Pizzerina · Piznalia S.L. · Documento comercial</p>
+  <p class="disclaimer">Los datos de rentabilidad y precios de máquinas son estimaciones orientativas de ejemplo. Los resultados reales varían según ubicación, operativa y condiciones. Precios sujetos a cambio sin previo aviso.</p>
+</div>
+
+
+</body>
+</html>
